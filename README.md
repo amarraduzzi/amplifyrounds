@@ -128,3 +128,12 @@ No SQL needed. With "update existing" on, a CSV import now also fills an empty p
 ## Update 34: sectoren combineren in één route
 
 No SQL needed. The sector bar is now multi-choice: tap a second sector to add it (for example Horeca + Pressing = one combined route), tap an active one to remove it, "Tout" = everything. Lists, map, figures and the Vandaag plan follow the choice. In a combined route distance decides and each sector gets a fair share of the stops; the planner card shows which sectors are in the route.
+
+## Update 35: sector Dentiste
+
+No SQL needed (uses the existing `kind` column: 'dentiste'). Upload `index.html`, `sw.js` and `README.md`.
+- New sector "Dentiste" in the sector bar (teal), combinable with the others like Pressing and Salon.
+- Own WhatsApp message "Dentiste" (Amplify Dentaire pitch), editable in WhatsApp-berichten.
+- "Zoeken online" in the Dentiste view finds dental practices in the zone (OpenStreetMap amenity/healthcare = dentist).
+- Pitch tip for dentists on Vandaag; the "only new and high potential" filter stays Horeca only.
+- CSV import accepts type/kind "dentiste". `dentistes-agdal-import.csv` holds 38 practices (36 in Agdal, plus one in Hay Riad and one on Av. Al Massira) with positions and Google ratings.

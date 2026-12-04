@@ -320,6 +320,8 @@ dialog .foot.stick{position:sticky;bottom:0;z-index:3;background:#fff;margin:0 -
 .sect button.on[data-s=salon]{background:#E8A0C8;color:var(--ink)}
 .stag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;background:#DCEBFA;color:#1E4E86}
 .stag.salon{background:#F8E1EE;color:#8A2D60}
+.sect button.on[data-s=dentiste]{background:#8FD6CF;color:var(--ink)}
+.stag.dentiste{background:#DDF3F0;color:#14665E}
 </style>
 </head>
 <body>
@@ -331,7 +333,7 @@ dialog .foot.stick{position:sticky;bottom:0;z-index:3;background:#fff;margin:0 -
       <button id="btnImport">Importer</button>
       <button id="btnAdd" class="solid">+ Ajouter</button>
       <button id="btnLogout" hidden>Sortir</button>
-      <div class="sect" id="sectBar" role="group" aria-label="Secteur" hidden><button type="button" data-s="horeca">Horeca</button><button type="button" data-s="pressing">Pressing</button><button type="button" data-s="salon">Salon</button><button type="button" data-s="all">Tout</button></div>
+      <div class="sect" id="sectBar" role="group" aria-label="Secteur" hidden><button type="button" data-s="horeca">Horeca</button><button type="button" data-s="pressing">Pressing</button><button type="button" data-s="salon">Salon</button><button type="button" data-s="dentiste">Dentiste</button><button type="button" data-s="all">Tout</button></div>
     </header>
     <div class="tabs" role="tablist">
       <button role="tab" id="tabToday" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M8.5 13l2.5 2.5 4.5-5"/></svg></span><span class="lb">Aujourd’hui</span></button>
@@ -416,12 +418,12 @@ dialog .foot.stick{position:sticky;bottom:0;z-index:3;background:#fff;margin:0 -
     </div>
     <label id="hereRow" class="vsec" style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" id="hereNow" style="width:22px;height:22px;accent-color:var(--accent)"> Je suis sur place : noter la visite tout de suite</label>
     <div class="vsec"><b>Détails</b>
-      <div><div class="lbl">Type / secteur</div><div class="chips" data-chip="kind"><button type="button" data-v="restaurant">Restaurant</button><button type="button" data-v="cafe">Café</button><button type="button" data-v="snack">Snack</button><button type="button" data-v="patisserie">Pâtisserie</button><button type="button" data-v="pressing">Pressing</button><button type="button" data-v="salon">Salon</button></div></div>
+      <div><div class="lbl">Type / secteur</div><div class="chips" data-chip="kind"><button type="button" data-v="restaurant">Restaurant</button><button type="button" data-v="cafe">Café</button><button type="button" data-v="snack">Snack</button><button type="button" data-v="patisserie">Pâtisserie</button><button type="button" data-v="pressing">Pressing</button><button type="button" data-v="salon">Salon</button><button type="button" data-v="dentiste">Dentiste</button></div></div>
       <div><div class="lbl">Site web</div><div class="chips" data-chip="website_status"><button type="button" data-v="unknown">Inconnu</button><button type="button" data-v="no">Pas de site</button><button type="button" data-v="yes">A un site</button></div></div>
       <div class="two"><label>Note Google<input name="g_rating" inputmode="decimal" placeholder="4,5"></label><label>Nombre d’avis<input name="g_reviews" inputmode="numeric" placeholder="120"></label></div>
       <div><div class="lbl">Environnement</div><div class="chips" data-chip="area"><button type="button" data-v="good">Quartier agréable</button><button type="button" data-v="ok">Moyen</button><button type="button" data-v="bad">Quartier difficile</button></div></div>
       <label>Statut<select name="status"></select></label>
-      <div hidden><select name="kind"><option value="">—</option><option value="restaurant">Restaurant</option><option value="cafe">Café</option><option value="snack">Snack</option><option value="patisserie">Pâtisserie</option><option value="pressing">Pressing</option><option value="salon">Salon</option></select><select name="website_status"><option value="unknown">Inconnu</option><option value="no">Pas de site</option><option value="yes">A un site</option></select><select name="area"><option value="">—</option><option value="good">Quartier agréable</option><option value="ok">Moyen</option><option value="bad">Quartier difficile</option></select></div>
+      <div hidden><select name="kind"><option value="">—</option><option value="restaurant">Restaurant</option><option value="cafe">Café</option><option value="snack">Snack</option><option value="patisserie">Pâtisserie</option><option value="pressing">Pressing</option><option value="salon">Salon</option><option value="dentiste">Dentiste</option></select><select name="website_status"><option value="unknown">Inconnu</option><option value="no">Pas de site</option><option value="yes">A un site</option></select><select name="area"><option value="">—</option><option value="good">Quartier agréable</option><option value="ok">Moyen</option><option value="bad">Quartier difficile</option></select></div>
     </div>
     <div class="foot stick">
       <button type="button" class="btn danger" id="btnDelete" hidden>Supprimer</button>
@@ -519,11 +521,12 @@ const WA_TPL = {
   boss: "Salam ! M3ak Amar,\n\nLe gars qui va vous faciliter la vie. 😁 Vous m’avez dit que vous transmettriez mes informations au propriétaire. Mais soyons honnêtes… qu’est-ce que vous y gagnez ?\n\nVoici ce que je vous propose : si le propriétaire me contacte et que nous finissons par collaborer, je vous offrirai personnellement une commission d’apporteur d’affaires.\n\nEn plus, avec mes 20+ ans d’expérience dans la restauration, je vous partagerai gratuitement 3 conseils pratiques pour vous faciliter considérablement le travail au quotidien.\n\nTout ce que je vous demande en échange, c’est de transférer le message ci-dessous à votre patron.\n\nMarché conclu ? 🤝\n\nSalam,\n\nJe suis passé dans votre restaurant et j’ai remarqué quelques points qui méritent votre attention… 🤔\n\nJe m’appelle Amar, entrepreneur néerlandais avec plus de 20 ans d’expérience dans le secteur de la restauration.\n\nAujourd’hui, j’accompagne plus de 40 restaurants et commerces dans la région, notamment Ba Fares, Doms Café, Indian Flavors, Louai’s et Gaston Gali.\n\nEst-ce que certaines de ces situations vous parlent ? ⬇️\n\n- Vous souhaitez attirer plus de clients, mais vous avez du mal à le faire régulièrement ?\n- Vous manquez de visibilité sur vos coûts et vos bénéfices réels ?\n- Votre présence en ligne est insuffisante alors que vos concurrents attirent l’attention ?\n- Vous perdez des clients à cause des longs temps d’attente, des erreurs de commande ou des mauvais avis Google ?\n- Vous passez trop de temps à gérer les opérations quotidiennes au lieu de développer votre activité ?\n\nJ’aimerais simplement vous accorder 5 minutes, gratuitement, pour vous montrer quelques opportunités concrètes d’améliorer votre restaurant. 📈\n\nNous accompagnons un nombre limité de nouveaux clients chaque mois. Si le sujet vous intéresse, autant en discuter rapidement ! \n\nNotre Google score? 5 ⭐⭐⭐⭐⭐\n\nAucune pression, aucun engagement. Si vous n’y voyez pas de valeur, safi, aucun souci ! 🤷\n\nAppelez-moi ou contactez-moi sur WhatsApp : 0660353741\n\nAmar Raduzzi\nCEO – Amplify Growth Studio\n\nP.s. \nNos clients site webs: \nhttps://bafares.pages.dev\nhttps://gastongali.pages.dev\nhttps://atelierbysam.pages.dev\nhttps://louais.ma/",
   pressing: "Salam ! 👋\n\nJe suis passé devant votre pressing aujourd’hui. Petite question : combien de vêtements restent chez vous des semaines sans être récupérés ? Et combien de clients appellent pour demander « c’est prêt ? » 🤔\n\nAvec Amplify Pressing, c’est réglé :\n\n1️⃣ Chaque dépôt reçoit un ticket avec QR code : le client suit sa commande lui-même.\n\n2️⃣ Vêtements prêts ? Le client reçoit un WhatsApp en un clic.\n\n3️⃣ Taches et dégâts photographiés au dépôt : fini les discussions au comptoir.\n\n4️⃣ Les vêtements non récupérés sont signalés automatiquement.\n\n5️⃣ Collecte et livraison à domicile organisées dans l’application.\n\n6️⃣ Vous voyez chaque dépôt, chaque paiement et chaque fermeture de caisse, même à distance. 💰\n\nJ’aimerais vous le montrer en 5 minutes, gratuitement. Aucune pression, aucun engagement. Si vous n’y voyez pas de valeur, safi, aucun souci ! 🤷\n\nNotre Google score? ⭐⭐⭐⭐⭐\n\n📲 Appelez-moi ou contactez-moi sur WhatsApp : 0660353741\n\nAmar Raduzzi\nCEO – Amplify Growth Studio",
   salon: "Salam ! 👋\n\nJe suis passé devant votre salon aujourd’hui. Est-ce que certaines de ces situations vous parlent ? ⬇️\n\n- Des clientes qui réservent et ne viennent pas ?\n- Le téléphone qui sonne pendant que vous travaillez ?\n- Des clientes satisfaites qui ne laissent jamais d’avis Google ?\n- Les commissions de l’équipe calculées à la main en fin de mois ?\n\nAvec Amplify Salon :\n\n1️⃣ Vos clientes réservent en ligne, 24h/24, sans vous appeler.\n\n2️⃣ Rappel WhatsApp avant chaque rendez-vous, la cliente confirme en un clic.\n\n3️⃣ Fidélité, forfaits et cartes cadeaux pour faire revenir vos clientes.\n\n4️⃣ Après chaque visite, la cliente est invitée à laisser un avis Google.\n\n5️⃣ Caisse, produits et commissions de chaque coiffeuse calculées automatiquement. 💰\n\nJ’aimerais vous le montrer en 5 minutes, gratuitement. Aucune pression, aucun engagement. Si vous n’y voyez pas de valeur, safi, aucun souci ! 🤷\n\nNotre Google score? ⭐⭐⭐⭐⭐\n\n📲 Appelez-moi ou contactez-moi sur WhatsApp : 0660353741\n\nAmar Raduzzi\nCEO – Amplify Growth Studio",
+  dentiste: "Salam Docteur ! 👋\n\nJe suis passé devant votre cabinet aujourd’hui. Est-ce que certaines de ces situations vous parlent ? ⬇️\n\n- Des patients qui oublient leur rendez-vous ?\n- Le téléphone qui sonne pendant les soins ?\n- Des dossiers papier difficiles à retrouver ?\n- Des patients satisfaits qui ne laissent jamais d’avis Google ?\n\nAvec Amplify Dentaire :\n\n1️⃣ Vos patients prennent rendez-vous en ligne, 24h/24.\n\n2️⃣ Rappel WhatsApp gratuit avant chaque rendez-vous, le patient confirme en un clic.\n\n3️⃣ Dossiers patients numériques : nous numérisons aussi vos dossiers papier existants.\n\n4️⃣ Radios, photos et consentements signés à l’écran, au même endroit.\n\n5️⃣ Un site web professionnel pour votre cabinet, et après chaque visite le patient est invité à laisser un avis Google.\n\n6️⃣ Caisse, paiements et stock du cabinet suivis automatiquement. 💰\n\nJ’aimerais vous le montrer en 5 minutes, gratuitement. Aucune pression, aucun engagement. Si vous n’y voyez pas de valeur, safi, aucun souci ! 🤷\n\nNotre Google score? ⭐⭐⭐⭐⭐\n\n📲 Appelez-moi ou contactez-moi sur WhatsApp : 0660353741\n\nAmar Raduzzi\nCEO – Amplify Growth Studio",
   glovo: "Salam ! 👋\n\nJ’ai discuté avec votre équipe et on m’a dit que vous travaillez avec Glovo.\n\nContinuez à utiliser Glovo ! Mais continuer à payer 30 % de commission, c’est ABSURDE. Transformez les clients Glovo en VOS propres clients, avec 0 % de commission !\n\nVoici la stratégie : 🚀\n\n1️⃣ Glovo vous apporte de nouveaux clients.\n\n2️⃣ Nous créons votre propre site de commande en ligne pour que vos clients puissent vous trouver et commander directement.\n\n3️⃣ Vous ajoutez un flyer dans chaque commande Glovo, avec une offre de -30 % sur leur prochaine commande directement sur votre site (avec vos prix habituels en magasin).\n\n4️⃣ Le résultat ? Vous transformez les clients Glovo en clients directs. ZÉRO commission. Plus de contrôle. Plus de marge. 💰\n\nEt le meilleur ? Nous créons votre site web à partir de seulement 250 MAD 😅\n\nFranchement, qu’est-ce qui vous empêcherait de développer votre propre clientèle au lieu de payer des commissions indéfiniment ?\n\nNotre Google score? ⭐⭐⭐⭐⭐\n\n📲 Appelez-moi ou contactez-moi sur WhatsApp : 0660353741\n\nAmar Raduzzi\nCEO – Amplify Growth Studio"
 };
 const WA_DEF = { ...WA_TPL };
-const TPL_F = [['boss', 'Manager + Boss'], ['glovo', 'Glovo message'], ['pressing', 'Pressing'], ['salon', 'Salon']];
-const WA_SECT = { horeca: ['boss', 'glovo'], pressing: ['pressing'], salon: ['salon'] }; // which messages each sector gets
+const TPL_F = [['boss', 'Manager + Boss'], ['glovo', 'Glovo message'], ['pressing', 'Pressing'], ['salon', 'Salon'], ['dentiste', 'Dentiste']];
+const WA_SECT = { horeca: ['boss', 'glovo'], pressing: ['pressing'], salon: ['salon'], dentiste: ['dentiste'] }; // which messages each sector gets
 const waBtns = (r, attr) => WA_SECT[sectorOf(r)].map(k => `<button type="button" class="btn" data-${attr}="${k}">${esc(TPL_F.find(x => x[0] === k)[1])}</button>`).join('');
 const applyTpl = rowsT => { Object.assign(WA_TPL, WA_DEF); (rowsT || []).forEach(x => { if (x.key in WA_TPL) WA_TPL[x.key] = x.body; }); };
 const isMobileMA = p => /^212[67]\d{8}$/.test(waNumber(p));
@@ -717,32 +720,32 @@ const store = {
 // ====== State ======
 let rows = [], fus = [], visCache = [], allRows = [];
 // ---- Secteurs : Horeca (par défaut, comme avant), Pressing, Salon. Chaque secteur est une vue séparée. ----
-const SECT_L = { horeca: 'Horeca', pressing: 'Pressing', salon: 'Salon', all: 'Tout' };
-const sectorOf = r => r && (r.kind === 'pressing' || r.kind === 'salon') ? r.kind : 'horeca';
+const SECT_L = { horeca: 'Horeca', pressing: 'Pressing', salon: 'Salon', dentiste: 'Dentiste', all: 'Tout' };
+const sectorOf = r => r && (r.kind === 'pressing' || r.kind === 'salon' || r.kind === 'dentiste') ? r.kind : 'horeca';
 // Several sectors can be on at once (e.g. Horeca + Pressing = one combined route). `sector` is 'all' as soon as more than one is on.
-const SECTS = ['horeca', 'pressing', 'salon'];
+const SECTS = ['horeca', 'pressing', 'salon', 'dentiste'];
 let sectors = (() => { try { const a = JSON.parse(localStorage.getItem('at_sectors')); if (Array.isArray(a) && a.length && a.every(x => SECTS.includes(x))) return a; } catch {} const o = localStorage.getItem('at_sector'); return o === 'all' ? [...SECTS] : SECTS.includes(o) ? [o] : ['horeca']; })();
 let sector = sectors.length === 1 ? sectors[0] : 'all';
 function setSectors(a) { sectors = SECTS.filter(x => a.includes(x)); if (!sectors.length) sectors = ['horeca']; sector = sectors.length === 1 ? sectors[0] : 'all'; localStorage.setItem('at_sectors', JSON.stringify(sectors)); localStorage.setItem('at_sector', sector); }
 const inSector = r => sectors.includes(sectorOf(r));
-const sectName = () => sectors.length === 3 ? tx('Tout', 'Alles') : sectors.map(x => SECT_L[x]).join(' + ');
+const sectName = () => sectors.length === SECTS.length ? tx('Tout', 'Alles') : sectors.map(x => SECT_L[x]).join(' + ');
 const sTag = r => sector === 'all' && sectorOf(r) !== 'horeca' ? `<span class="stag ${sectorOf(r)}">${SECT_L[sectorOf(r)]}</span>` : '';
 function paintSector() {
   const bar = $('#sectBar'); bar.hidden = false;
-  bar.querySelectorAll('button').forEach(b => { const on = b.dataset.s === 'all' ? sectors.length === 3 : sectors.includes(b.dataset.s) && sectors.length < 3; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  bar.querySelectorAll('button').forEach(b => { const on = b.dataset.s === 'all' ? sectors.length === SECTS.length : sectors.includes(b.dataset.s) && sectors.length < SECTS.length; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const lb = $('#tabList .lb'); if (lb) lb.textContent = sector === 'horeca' ? 'Restaurants' : tx('Commerces', 'Zaken');
-  const ba = $('#btnArea'); if (ba) ba.textContent = sector === 'pressing' ? tx('Pressings et laveries de la zone', 'Pressings en wasserettes in de zone') : sector === 'salon' ? tx('Salons de coiffure et de beauté de la zone', 'Kappers en schoonheidssalons in de zone') : tx('Restaurants, cafés et pâtisseries de la zone', D['Restaurants, cafés et pâtisseries de la zone'] || 'Restaurants, cafés et pâtisseries de la zone');
+  const ba = $('#btnArea'); if (ba) ba.textContent = sector === 'pressing' ? tx('Pressings et laveries de la zone', 'Pressings en wasserettes in de zone') : sector === 'salon' ? tx('Salons de coiffure et de beauté de la zone', 'Kappers en schoonheidssalons in de zone') : sector === 'dentiste' ? tx('Dentistes de la zone', 'Tandartsen in de zone') : tx('Restaurants, cafés et pâtisseries de la zone', D['Restaurants, cafés et pâtisseries de la zone'] || 'Restaurants, cafés et pâtisseries de la zone');
 }
 $('#sectBar').addEventListener('click', async e => {
   const b = e.target.closest('[data-s]'); if (!b) return;
   const k = b.dataset.s;
   // tap = only this sector; tap a second sector = add it to the route (combine); tap an active one in a combination = remove it
   if (k === 'all') setSectors(SECTS);
-  else if (sectors.length === 3) setSectors([k]);
+  else if (sectors.length === SECTS.length) setSectors([k]);
   else if (sectors.includes(k)) { if (sectors.length === 1) return; setSectors(sectors.filter(x => x !== k)); }
   else setSectors([...sectors, k]);
   await reload(); if (!$('#paneStats').hidden) renderStats();
-  toast(tx('Route et listes : ', 'Route en lijsten: ') + sectName() + (sectors.length < 3 ? tx('. Touche à nouveau pour retirer un secteur.', '. Tik nog eens om een sector weg te halen.') : ''), 3500);
+  toast(tx('Route et listes : ', 'Route en lijsten: ') + sectName() + (sectors.length < SECTS.length ? tx('. Touche à nouveau pour retirer un secteur.', '. Tik nog eens om een sector weg te halen.') : ''), 3500);
 });
 let selected = new Set(JSON.parse(localStorage.getItem('at_sel') || '[]'));
 let start = JSON.parse(localStorage.getItem('at_start') || 'null') || { ...DEFAULT_START };
@@ -788,7 +791,7 @@ function renderMarkers() {
   markerLayer.clearLayers();
   rows.filter(r => r.lat != null && r.lng != null).forEach(r => {
     const sel = selected.has(r.id), c = STATUS[r.status]?.color || '#666';
-    const so = sectorOf(r), ring = so === 'pressing' ? '#2F6FB3' : so === 'salon' ? '#B3477F' : '#fff';
+    const so = sectorOf(r), ring = so === 'pressing' ? '#2F6FB3' : so === 'salon' ? '#B3477F' : so === 'dentiste' ? '#1F8A80' : '#fff';
     const m = L.circleMarker([r.lat, r.lng], { radius: sel ? 12 : 9, color: sel ? '#14212B' : ring, weight: sel ? 4 : so === 'horeca' ? 2 : 3, fillColor: c, fillOpacity: .95 });
     m.bindPopup(() => `<div class="pop"><b>${esc(r.name)}</b>${sTag(r)}<br><span style="color:#5E6E7A">${esc(STATUS[r.status]?.label)}${r.district ? ' · ' + esc(r.district) : ''}</span><br>
       <button class="btn" onclick="toggleStop('${r.id}')">${selected.has(r.id) ? 'Retirer de la tournée' : 'Ajouter à la tournée'}</button>
@@ -899,7 +902,7 @@ window.openEdit = (id, preName) => {
   $('#btnDelete').hidden = !r;
   ['name', 'district', 'address', 'phone', 'lat', 'lng', 'status', 'kind', 'g_rating', 'g_reviews', 'area', 'website_status'].forEach(k => f[k].value = r?.[k] ?? (k === 'status' ? 'new' : k === 'website_status' ? 'unknown' : ''));
   if (!r && preName) f.name.value = preName;
-  if (!r && (sector === 'pressing' || sector === 'salon')) f.kind.value = sector; // new business in the sector you are looking at
+  if (!r && (sector === 'pressing' || sector === 'salon' || sector === 'dentiste')) f.kind.value = sector; // new business in the sector you are looking at
   $('#hereRow').hidden = !!r; $('#hereNow').checked = !r && !!tour; // during a round: a new place is usually a walk-in
   if (!r && tour) hereFill(true);
   syncEditChips(); $('#dlgEdit').showModal(); f.scrollTop = 0;
@@ -1207,7 +1210,7 @@ $('#fImport').addEventListener('submit', async () => {
   if (col.name < 0) return toast('Colonne « name » introuvable.', 4500);
   const get = (r, k) => col[k] >= 0 ? (r[col[k]] || '').trim() : '';
 const nz = v => { const x = parseFloat(String(v).replace(',', '.')); return isNaN(x) ? null : x; };
-const extra = r => ({ g_rating: nz(get(r, 'rating')), g_reviews: nz(get(r, 'reviews')) == null ? null : Math.round(nz(get(r, 'reviews'))), website_status: ['yes', 'no', 'unknown'].includes(get(r, 'wstatus').toLowerCase()) ? get(r, 'wstatus').toLowerCase() : (get(r, 'website') ? 'yes' : (col.website >= 0 ? 'no' : 'unknown')), kind: ['restaurant', 'cafe', 'snack', 'patisserie', 'pressing', 'salon'].includes(get(r, 'kind').toLowerCase()) ? get(r, 'kind').toLowerCase() : (sector === 'pressing' || sector === 'salon' ? sector : null) });
+const extra = r => ({ g_rating: nz(get(r, 'rating')), g_reviews: nz(get(r, 'reviews')) == null ? null : Math.round(nz(get(r, 'reviews'))), website_status: ['yes', 'no', 'unknown'].includes(get(r, 'wstatus').toLowerCase()) ? get(r, 'wstatus').toLowerCase() : (get(r, 'website') ? 'yes' : (col.website >= 0 ? 'no' : 'unknown')), kind: ['restaurant', 'cafe', 'snack', 'patisserie', 'pressing', 'salon', 'dentiste'].includes(get(r, 'kind').toLowerCase()) ? get(r, 'kind').toLowerCase() : (sector === 'pressing' || sector === 'salon' || sector === 'dentiste' ? sector : null) });
   const allItems = table.slice(1).map(r => {
     let lat = parseFloat(get(r, 'lat').replace(',', '.')), lng = parseFloat(get(r, 'lng').replace(',', '.'));
     if (isNaN(lat) || isNaN(lng)) { const p = parseMapsLink(get(r, 'maps')); lat = p?.lat ?? null; lng = p?.lng ?? null; }
@@ -1400,7 +1403,7 @@ function fromOverpass(e) {
   const t = e.tags || {}; if (!t.name) return null;
   const lat = e.lat ?? e.center?.lat, lng = e.lon ?? e.center?.lon; if (lat == null) return null;
   const district = t['addr:suburb'] || t['addr:city'] || null, street = [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ');
-  const kind = /^(dry_cleaning|laundry)$/.test(t.shop || '') ? 'pressing' : /^(hairdresser|beauty)$/.test(t.shop || '') ? 'salon' : t.amenity === 'cafe' ? 'cafe' : t.amenity === 'fast_food' ? 'snack' : (t.amenity === 'ice_cream' || t.shop) ? 'patisserie' : t.amenity === 'restaurant' ? 'restaurant' : null;
+  const kind = /^(dry_cleaning|laundry)$/.test(t.shop || '') ? 'pressing' : /^(hairdresser|beauty)$/.test(t.shop || '') ? 'salon' : (t.amenity === 'dentist' || t.healthcare === 'dentist') ? 'dentiste' : t.amenity === 'cafe' ? 'cafe' : t.amenity === 'fast_food' ? 'snack' : (t.amenity === 'ice_cream' || t.shop) ? 'patisserie' : t.amenity === 'restaurant' ? 'restaurant' : null;
   return { name: t.name, district, address: [street, district].filter(Boolean).join(', ') || null, phone: t.phone || t['contact:phone'] || null, website: t.website || t['contact:website'] || null, lat, lng, kind };
 }
 function renderSearch() {
@@ -1426,6 +1429,7 @@ async function doAreaSearch() {
   smode = 'area'; $('#sinfo').textContent = tx('Chargement…', 'Laden…'); $('#sres').hidden = true;
   const bb = `(${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e})`, ql = sector === 'pressing' ? `[out:json][timeout:90];(nwr["shop"~"^(dry_cleaning|laundry)$"]${bb};);out center tags;`
     : sector === 'salon' ? `[out:json][timeout:90];(nwr["shop"~"^(hairdresser|beauty)$"]${bb};);out center tags;`
+    : sector === 'dentiste' ? `[out:json][timeout:90];(nwr["amenity"="dentist"]${bb};nwr["healthcare"="dentist"]${bb};);out center tags;`
     : `[out:json][timeout:90];(nwr["amenity"~"^(restaurant|fast_food|cafe|ice_cream|food_court)$"]${bb};nwr["shop"~"^(bakery|pastry|confectionery|chocolate)$"]${bb};);out center tags;`;
   for (const host of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']) {
     try {
@@ -1437,7 +1441,7 @@ async function doAreaSearch() {
   }
   $('#sinfo').textContent = 'Service indisponible, réessayez.';
 }
-const toRow = r => ({ id: uid(), name: r.name, district: r.district, address: r.address, phone: r.phone, lat: r.lat, lng: r.lng, status: 'new', kind: r.kind || (sector === 'pressing' || sector === 'salon' ? sector : null), website_status: r.website ? 'yes' : 'unknown' });
+const toRow = r => ({ id: uid(), name: r.name, district: r.district, address: r.address, phone: r.phone, lat: r.lat, lng: r.lng, status: 'new', kind: r.kind || (sector === 'pressing' || sector === 'salon' || sector === 'dentiste' ? sector : null), website_status: r.website ? 'yes' : 'unknown' });
 $('#btnOnline').onclick = () => openSearch($('#q').value);
 $('#btnSq').onclick = doNameSearch;
 $('#sq').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); smode === 'area' && sres.length ? renderSearch() : doNameSearch(); } });
@@ -1562,6 +1566,7 @@ function planDay() {
 function tipFor(r) {
   if (['interested', 'appt', 'demo', 'trial'].includes(r.status)) return 'Reprenez où vous en étiez.';
   if (sectorOf(r) === 'pressing') return tx('Pressing : demandez combien de vêtements ne sont jamais récupérés, et combien d’appels « c’est prêt ? » ils reçoivent.', 'Pressing: vraag hoeveel kleding nooit wordt opgehaald en hoe vaak klanten bellen of het klaar is.');
+  if (sectorOf(r) === 'dentiste') return tx('Dentiste : demandez comment les patients prennent rendez-vous, combien ne viennent pas, et si les dossiers sont encore sur papier.', 'Tandarts: vraag hoe patiënten nu afspraken maken, hoeveel er niet komen opdagen en of de dossiers nog op papier zijn.');
   if (sectorOf(r) === 'salon') return tx('Salon : demandez combien de clientes ne viennent pas à leur rendez-vous, et comment elles réservent aujourd’hui.', 'Salon: vraag hoeveel klanten niet komen opdagen en hoe ze nu afspraken maken.');
   if (r.website_status === 'no') return 'Pas de site : proposez Amplify Site (dès 250 DH).';
   if ((r.g_reviews || 0) >= 100) return 'Beaucoup d’avis, donc du passage : parlez marges et caisse (POS dès 199 DH/mois).';
